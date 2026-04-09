@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Conversational Retail Intelligence</p>
+        <h1>Chat2Stock Dashboard</h1>
+        <p class="subtitle">
+          Upload raw informal orders and get structured extraction, peak ordering insights,
+          and inventory forecasts in seconds.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Analyze Dataset</h2>
+        <form id="analyzeForm" class="form-grid">
+          <label>
+            Raw file (.jsonl or .csv)
+            <input type="file" name="file" accept=".jsonl,.csv" required />
+          </label>
+          <label>
+            Forecast item (optional)
+            <input type="text" name="item" placeholder="e.g. cappuccino" />
+          </label>
+          <label>
+            Horizon (days)
+            <input type="number" name="horizon" value="7" min="1" max="60" required />
+          </label>
+          <label>
+            Model
+            <select name="model">
+              <option value="auto" selected>auto</option>
+              <option value="naive">naive</option>
+              <option value="moving_average">moving_average</option>
+              <option value="random_forest">random_forest</option>
+            </select>
+          </label>
+          <label>
+            Interval level
+            <input type="number" name="interval_level" value="0.9" min="0.5" max="0.99" step="0.01" required />
+          </label>
+          <button type="submit" class="btn">Run Analysis</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Benchmark Pipeline</h2>
+        <form id="benchmarkForm" class="form-grid">
+          <label>
+            Raw file (.jsonl or .csv)
+            <input type="file" name="raw_file" accept=".jsonl,.csv" required />
+          </label>
+          <label>
+            Ground truth CSV
+            <input type="file" name="ground_truth_file" accept=".csv" required />
+          </label>
+          <label>
+            Target item (optional)
+            <input type="text" name="item" placeholder="auto if empty" />
+          </label>
+          <label>
+            Horizon (days)
+            <input type="number" name="horizon" value="7" min="1" max="60" required />
+          </label>
+          <label>
+            Model
+            <select name="model">
+              <option value="auto" selected>auto</option>
+              <option value="naive">naive</option>
+              <option value="moving_average">moving_average</option>
+              <option value="random_forest">random_forest</option>
+            </select>
+          </label>
+          <label>
+            Interval level
+            <input type="number" name="interval_level" value="0.9" min="0.5" max="0.99" step="0.01" required />
+          </label>
+          <button type="submit" class="btn">Run Benchmark</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>OCR Kacha-Bill Analysis</h2>
+        <form id="ocrForm" class="form-grid">
+          <label>
+            Bill image (.png/.jpg/.jpeg/.webp)
+            <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp" required />
+          </label>
+          <label>
+            OCR languages
+            <input type="text" name="languages" value="eng" placeholder="eng or eng+pan" />
+          </label>
+          <label>
+            Forecast item (optional)
+            <input type="text" name="item" placeholder="auto if empty" />
+          </label>
+          <label>
+            Horizon (days)
+            <input type="number" name="horizon" value="7" min="1" max="60" required />
+          </label>
+          <button type="submit" class="btn">Run OCR Analyze</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Context-Aware Forecast</h2>
+        <form id="contextForm" class="form-grid">
+          <label>
+            Structured CSV
+            <input type="file" name="structured_file" accept=".csv" required />
+          </label>
+          <label>
+            Context CSV (date + flags/weather)
+            <input type="file" name="context_file" accept=".csv" required />
+          </label>
+          <label>
+            Item
+            <input type="text" name="item" placeholder="e.g. tea" required />
+          </label>
+          <label>
+            Horizon (days)
+            <input type="number" name="horizon" value="7" min="1" max="60" required />
+          </label>
+          <label>
+            Interval level
+            <input type="number" name="interval_level" value="0.9" min="0.5" max="0.99" step="0.01" required />
+          </label>
+          <button type="submit" class="btn">Run Context Forecast</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Code-Mixed Sentiment</h2>
+        <form id="sentimentForm" class="form-grid">
+          <label>
+            Feedback file (.jsonl or .csv)
+            <input type="file" name="file" accept=".jsonl,.csv" required />
+          </label>
+          <button type="submit" class="btn">Run Sentiment</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Private On-Device Insight</h2>
+        <form id="privateForm" class="form-grid">
+          <label>
+            Structured CSV
+            <input type="file" name="structured_file" accept=".csv" required />
+          </label>
+          <label>
+            Local context note
+            <input type="text" name="context_note" placeholder="Exam week + cooler weather" />
+          </label>
+          <label>
+            GGUF model path (optional)
+            <input type="text" name="gguf_model" placeholder="C:\\models\\q4_model.gguf" />
+          </label>
+          <button type="submit" class="btn">Generate Private Insight</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Deep Linguistic Analysis</h2>
+        <form id="linguisticForm" class="form-grid">
+          <label>
+            Message file (.jsonl or .csv)
+            <input type="file" name="file" accept=".jsonl,.csv" required />
+          </label>
+          <button type="submit" class="btn">Run Linguistics</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Autonomous Procurement Agent</h2>
+        <form id="procurementForm" class="form-grid">
+          <label>
+            Structured CSV
+            <input type="file" name="structured_file" accept=".csv" required />
+          </label>
+          <label>
+            Inventory + supplier CSV
+            <input type="file" name="inventory_file" accept=".csv" required />
+          </label>
+          <label>
+            Horizon (days)
+            <input type="number" name="horizon" value="7" min="1" max="60" required />
+          </label>
+          <button type="submit" class="btn">Build Procurement Plan</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Hyper-Local Combo Pricing</h2>
+        <form id="comboForm" class="form-grid">
+          <label>
+            Structured CSV
+            <input type="file" name="structured_file" accept=".csv" required />
+          </label>
+          <label>
+            Sentiment report CSV
+            <input type="file" name="sentiment_file" accept=".csv" required />
+          </label>
+          <label>
+            Context CSV
+            <input type="file" name="context_file" accept=".csv" required />
+          </label>
+          <button type="submit" class="btn">Generate Combo Offer</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Live Testbed Implementation</h2>
+        <form id="testbedForm" class="form-grid">
+          <label>
+            Message file (.jsonl or .csv)
+            <input type="file" name="message_file" accept=".jsonl,.csv" required />
+          </label>
+          <label>
+            Inventory CSV
+            <input type="file" name="inventory_file" accept=".csv" required />
+          </label>
+          <label>
+            Context CSV
+            <input type="file" name="context_file" accept=".csv" required />
+          </label>
+          <label>
+            Step size
+            <input type="number" name="step_size" value="2" min="1" max="50" required />
+          </label>
+          <label>
+            Horizon
+            <input type="number" name="horizon" value="7" min="1" max="60" required />
+          </label>
+          <button type="submit" class="btn">Run Live Testbed</button>
+        </form>
+      </section>
+
+      <section class="panel" id="statusPanel">
+        <h2>Status</h2>
+        <p id="statusText">Ready.</p>
+      </section>
+
+      <section class="panel" id="resultsPanel">
+        <h2>Results</h2>
+        <div id="cards" class="cards"></div>
+        <pre id="jsonOutput" class="json-block"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

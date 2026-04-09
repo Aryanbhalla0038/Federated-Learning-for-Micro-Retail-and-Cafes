@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chat2stock"
+version = "1.0.0"
+description = "NLP-to-forecast pipeline for extracting demand signals from informal business communication"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Your Name" }
+]
+dependencies = [
+  "pandas>=2.2.2",
+  "numpy>=1.26.4",
+  "scikit-learn>=1.5.0",
+  "python-dateutil>=2.9.0",
+  "typer>=0.12.3",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "jinja2>=3.1.4",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.5.0",
+]
+ocr = [
+  "Pillow>=10.4.0",
+  "pytesseract>=0.3.10",
+]
+edge = [
+  "llama-cpp-python>=0.2.90",
+]
+
+[project.scripts]
+chat2stock = "chat2stock.cli:main"
+chat2stock-api = "chat2stock.api:run"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chat2stock = ["web/templates/*.html", "web/static/*.css", "web/static/*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

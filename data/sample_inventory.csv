@@ -1,0 +1,4 @@
+item,current_stock,reorder_point,pack_size,lead_days,supplier_name,supplier_phone,style
+tea,8,12,5,2,Singh Dairy,919876543210,friendly_local
+muffin,18,10,6,2,Bakers Hub,919812345678,formal
+croissant,14,9,6,2,Bakers Hub,919812345678,formal

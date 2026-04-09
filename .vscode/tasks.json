@@ -1,0 +1,20 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run sample extraction",
+			"type": "shell",
+			"command": "c:/Users/HP/Desktop/new/.venv/Scripts/python.exe",
+			"args": [
+				"-m",
+				"chat2stock.cli",
+				"extract",
+				"--input",
+				"data/sample_messages.jsonl",
+				"--output",
+				"data/outputs/structured_orders.csv"
+			],
+			"isBackground": false
+		}
+	]
+}
